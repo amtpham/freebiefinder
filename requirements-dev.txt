@@ -10,3 +10,4 @@ httpx>=0.27
 databricks-sql-connector==4.10.0
 python-dotenv>=1.0
 pytest>=8
+databricks-sdk==0.178.0          # terminal SQL helper (scripts/dbsql.py)

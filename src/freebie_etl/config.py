@@ -38,13 +38,15 @@ class Settings:
 
     @classmethod
     def databricks(cls, catalog: str = "workspace", schema_prefix: str = "freebie") -> "Settings":
-        volume = f"/Volumes/{catalog}/{schema_prefix}_bronze"
+        # UC paths are always /Volumes/<catalog>/<schema>/<volume>/...
+        # Data (landing) and pipeline state (checkpoints) live in separate volumes.
+        bronze = f"/Volumes/{catalog}/{schema_prefix}_bronze"
         return cls(
             catalog=catalog,
             schema_prefix=schema_prefix,
-            landing_root=f"{volume}/landing",
-            reference_root=f"{volume}/landing/reference",
-            checkpoint_root=f"{volume}/_checkpoints",
+            landing_root=f"{bronze}/landing",
+            reference_root=f"{bronze}/landing/reference",
+            checkpoint_root=f"{bronze}/pipeline_state/checkpoints",
             streaming=True,
         )
 

@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    freebie_etl:
+      name: freebie-finder-etl
+      description: Medallion pipeline for birthday offers (bronze -> silver -> gold)
+      max_concurrent_runs: 1
+
+      # Job-level parameters are passed to every task; notebooks read them as widgets.
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema_prefix
+          default: ${var.schema_prefix}
+        - name: bundle_root
+          default: ${workspace.file_path}   # where the bundle synced our repo files
+
+      # No cluster spec -> tasks run on serverless compute (required on Free Edition).
+      tasks:
+        - task_key: setup
+          notebook_task:
+            notebook_path: ../notebooks/00_setup.py
+
+        - task_key: bronze
+          depends_on:
+            - task_key: setup
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze.py

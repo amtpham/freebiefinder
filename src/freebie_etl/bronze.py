@@ -119,10 +119,14 @@ def read_stream(spark: SparkSession, src: RawSource, settings: Settings) -> Data
         spark.readStream.format("cloudFiles")
         .option("cloudFiles.format", _reader_format(src))
         .option("cloudFiles.schemaLocation", f"{settings.checkpoint_root}/schemas/{src.table}")
-        .option("cloudFiles.inferColumnTypes", "false")          # rule 1
-        .option("cloudFiles.schemaEvolutionMode", "addNewColumns")  # new CSV column -> new bronze column
         .options(**src.options)
     )
+    if src.fmt == "csv":
+        # Schema inference/evolution only applies to CSV. The JSON source is read as
+        # `text`, whose schema is fixed (one `value` column) -- it can't drift.
+        reader = (reader
+                  .option("cloudFiles.inferColumnTypes", "false")             # rule 1
+                  .option("cloudFiles.schemaEvolutionMode", "addNewColumns"))  # new column -> new bronze column
     return _project(reader.load(f"{settings.landing_root}/{src.folder}"), src)
 
 
