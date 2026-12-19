@@ -11,6 +11,7 @@ from __future__ import annotations
 import time
 
 from freebie_etl.bronze import run_bronze
+from freebie_etl.gold import run_gold
 from freebie_etl.config import REPO_ROOT, Settings
 from freebie_etl.silver import run_silver
 from freebie_etl.sinks import LocalSink
@@ -24,7 +25,7 @@ def main() -> None:
     spark = get_spark("freebie-local")
     sink = LocalSink(spark, DUCKDB_PATH)
     try:
-        for layer, run in [("bronze", run_bronze), ("silver", run_silver)]:
+        for layer, run in [("bronze", run_bronze), ("silver", run_silver), ("gold", run_gold)]:
             t0 = time.perf_counter()
             counts = run(spark, settings, sink)
             print(f"\n[{layer}] {time.perf_counter() - t0:.1f}s")

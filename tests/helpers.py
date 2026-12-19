@@ -25,9 +25,11 @@ class MemorySink:
     def __init__(self):
         self.tables: dict[tuple[str, str], DataFrame] = {}
 
-    def write(self, df: DataFrame, layer: str, name: str) -> int:
+    def write(self, df: DataFrame, layer: str, name: str, **_options) -> int:
         df = df.cache()
         self.tables[(layer, name)] = df
+        # Same naming as LocalSink, so SQL-defined layers (gold) can resolve ${silver}.offers
+        df.createOrReplaceTempView(f"{layer}_{name}")
         return df.count()
 
     def read(self, layer: str, name: str) -> DataFrame:
