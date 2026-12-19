@@ -1,0 +1,4 @@
+# Normalize line endings: code runs on Linux (Databricks) as well as Windows
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf
