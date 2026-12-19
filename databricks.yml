@@ -1,0 +1,34 @@
+# Databricks Asset Bundle: infrastructure-as-code for the FreebieFinder pipeline.
+#   databricks bundle validate     # check config
+#   databricks bundle deploy       # upload code + create/update the job
+#   databricks bundle run freebie_etl
+#
+# No workspace host is committed here: the CLI uses your DEFAULT profile from
+# ~/.databrickscfg (created by `databricks auth login`), so the repo can be public.
+
+bundle:
+  name: freebie_finder
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that holds the bronze/silver/gold schemas
+    default: workspace
+  schema_prefix:
+    description: Schemas are created as <prefix>_bronze, <prefix>_silver, <prefix>_gold
+    default: freebie
+
+sync:
+  exclude:
+    - .venv/**
+    - web/**
+    - data/local/**
+
+targets:
+  dev:
+    # development mode: resources get a "[dev <you>]" prefix, schedules are paused,
+    # and each developer deploys to their own folder -- safe to experiment.
+    mode: development
+    default: true

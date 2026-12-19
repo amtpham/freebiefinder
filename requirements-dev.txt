@@ -1,0 +1,13 @@
+# Local development dependencies (pinned to what we tested)
+pyspark==4.0.1          # matches Databricks Runtime 17.x / serverless (Spark 4)
+duckdb==2.0.1           # local stand-in for the Databricks SQL Warehouse
+pandas==3.1.1
+pyarrow==26.0.1         # Spark <-> pandas transfer without Python workers
+fastapi==0.165.0
+uvicorn[standard]
+pydantic>=2.8
+httpx>=0.27
+databricks-sql-connector==4.10.0
+python-dotenv>=1.0
+pytest>=8
+databricks-sdk==0.178.0          # terminal SQL helper (scripts/dbsql.py)

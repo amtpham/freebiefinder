@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-01",
+  "seed": 42,
+  "brands_in_master": 27,
+  "raw_counts": {
+    "partner_rows": 26,
+    "crowd_records": 17,
+    "location_rows": 165
+  },
+  "defects_injected": {
+    "partner_exact_duplicates": 3,
+    "crowd_schema_drift_value_usd": 2,
+    "crowd_unknown_brand": 2,
+    "loc_missing_coords": 5,
+    "loc_null_island": 3,
+    "loc_swapped_latlon": 4,
+    "loc_out_of_area": 2,
+    "loc_near_duplicates": 4,
+    "loc_unknown_brand": 1
+  },
+  "silver_expected": {
+    "valid_locations": 150,
+    "quarantined_locations": 11,
+    "quarantined_crowd_offers": 2,
+    "distinct_offers": 25,
+    "offers_in_both_sources": 13
+  },
+  "brands_without_offers": [
+    "dave_busters",
+    "dennys"
+  ]
+}
