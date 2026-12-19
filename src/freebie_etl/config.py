@@ -36,6 +36,17 @@ class Settings:
     def table(self, layer: str, name: str) -> str:
         return f"{self.schema(layer)}.{name}"
 
+    @property
+    def is_local(self) -> bool:
+        return self.catalog == "local"
+
+    def render_sql(self, sql: str) -> str:
+        """SQL files reference tables as ${silver}.offers. Resolve to
+        workspace.freebie_silver.offers on Databricks, or the temp view silver_offers locally."""
+        for layer in LAYERS:
+            sql = sql.replace(f"${{{layer}}}.", f"{layer}_" if self.is_local else f"{self.schema(layer)}.")
+        return sql
+
     @classmethod
     def databricks(cls, catalog: str = "workspace", schema_prefix: str = "freebie") -> "Settings":
         # UC paths are always /Volumes/<catalog>/<schema>/<volume>/...
