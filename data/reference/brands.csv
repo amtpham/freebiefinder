@@ -1,0 +1,28 @@
+brand_id,brand_name,category
+starbucks,Starbucks,coffee
+dunkin,Dunkin',coffee
+panera,Panera Bread,bakery
+krispy_kreme,Krispy Kreme,bakery
+duck_donuts,Duck Donuts,bakery
+baskin_robbins,Baskin-Robbins,dessert
+cold_stone,Cold Stone Creamery,dessert
+insomnia_cookies,Insomnia Cookies,dessert
+auntie_annes,Auntie Anne's,fast_food
+chick_fil_a,Chick-fil-A,fast_food
+firehouse_subs,Firehouse Subs,fast_food
+chipotle,Chipotle Mexican Grill,fast_casual
+cava,CAVA,fast_casual
+sweetgreen,Sweetgreen,fast_casual
+and_pizza,&pizza,fast_casual
+jamba,Jamba,fast_casual
+red_robin,Red Robin,restaurant
+ihop,IHOP,restaurant
+dennys,Denny's,restaurant
+bjs,BJ's Restaurant & Brewhouse,restaurant
+dave_busters,Dave & Buster's,entertainment
+amc,AMC Theatres,entertainment
+build_a_bear,Build-A-Bear Workshop,entertainment
+sephora,Sephora,beauty
+ulta,Ulta Beauty,beauty
+dsw,DSW,retail
+barnes_noble,Barnes & Noble,retail
