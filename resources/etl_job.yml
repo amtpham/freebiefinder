@@ -25,3 +25,9 @@ resources:
             - task_key: setup
           notebook_task:
             notebook_path: ../notebooks/01_bronze.py
+
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          notebook_task:
+            notebook_path: ../notebooks/02_silver.py
